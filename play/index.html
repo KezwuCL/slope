@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play · NeonRoll</title>
+  <meta name="description" content="Play NeonRoll, an endless 3D neon ball runner, right in your browser.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/game.css">
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.min.js" } }</script>
+</head>
+<body class="page-play">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"><div class="backdrop__stars"></div><div class="backdrop__grid"></div></div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../" aria-label="NeonRoll home"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dff9a"/><stop offset="1" stop-color="#36b6ff"/></linearGradient><radialGradient id="hdr-b" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#3dff9a"/><stop offset="1" stop-color="#05382c"/></radialGradient></defs><path d="M6 50 L30 40 L58 50" fill="none" stroke="url(#hdr-g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 56 L32 49 L50 56" fill="none" stroke="#36b6ff" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="24" r="15" fill="url(#hdr-b)" stroke="url(#hdr-g)" stroke-width="2.5"/><path d="M21 31 Q32 14 43 17" fill="none" stroke="#032018" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/></svg><span>Neon<span class="brand__neon">Roll</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bars"></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../">Home</a></li><li><a class="nav__link" href="../how-to-play/">How to Play</a></li><li><a class="nav__link" href="../leaderboard/">Leaderboard</a></li><li><a class="nav__link" href="../settings/">Settings</a></li><li><a class="nav__link" href="../about/">About</a></li>
+          <li class="nav__cta"><a class="btn btn--primary btn--sm" href="../play/" aria-current="page">Play Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- GAME:START (owned by the game; see js/game/main.js) -->
+    <section class="game-shell" aria-label="NeonRoll game">
+      <div class="game-stage" id="game-stage">
+        <canvas id="game-canvas" aria-label="NeonRoll 3D game view" tabindex="0"></canvas>
+
+        <div class="hud" id="hud" hidden>
+          <div class="hud__stats">
+            <div class="hud__stat"><span class="hud__label">Score</span><span class="hud__value" id="hud-score">0</span></div>
+            <div class="hud__stat"><span class="hud__label">Best</span><span class="hud__value" id="hud-best">0</span></div>
+            <div class="hud__stat"><span class="hud__label">Speed</span><span class="hud__value" id="hud-speed">0</span></div>
+          </div>
+          <div class="hud__buttons">
+            <button class="hud__btn" type="button" id="btn-mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+            <button class="hud__btn" type="button" id="btn-fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <button class="hud__btn" type="button" id="btn-pause" aria-label="Pause (Esc or P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+          </div>
+          <div class="hud__fps" id="hud-fps" hidden>-- fps</div>
+        </div>
+
+        <div class="touch-zones" id="touch-zones" aria-hidden="true">
+          <div class="touch-zone touch-zone--left" data-dir="-1"><span>&#9664;</span></div>
+          <div class="touch-zone touch-zone--right" data-dir="1"><span>&#9654;</span></div>
+        </div>
+
+        <div class="overlay overlay--start" id="screen-start">
+          <div class="overlay__card">
+            <p class="eyebrow">Endless neon descent</p>
+            <h1 class="overlay__title">Neon<span class="gradient-text">Roll</span></h1>
+            <p class="overlay__text">Steer the orb down an endless neon slope. Dodge the blocks, clear the gaps, don't fall off.</p>
+            <button class="btn btn--primary btn--lg" type="button" id="btn-start">Start Run</button>
+            <p class="overlay__hint"><span class="kbd">A</span> <span class="kbd">D</span> or <span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> to steer &middot; <span class="kbd">Space</span> to start &middot; tap left/right on touch screens</p>
+            <p class="overlay__meta">Quality: <strong id="start-quality">Medium</strong> &middot; <a href="../settings/">Change settings</a></p>
+          </div>
+        </div>
+
+        <div class="overlay" id="screen-pause" hidden>
+          <div class="overlay__card">
+            <h2 class="overlay__heading">Paused</h2>
+            <div class="overlay__actions">
+              <button class="btn btn--primary btn--lg" type="button" id="btn-resume">Resume</button>
+              <button class="btn" type="button" id="btn-restart">Restart</button>
+              <button class="btn" type="button" id="btn-menu">Main Menu</button>
+            </div>
+            <p class="overlay__hint">Press <span class="kbd">Esc</span> or <span class="kbd">P</span> to resume</p>
+          </div>
+        </div>
+
+        <div class="overlay overlay--over" id="screen-over" hidden>
+          <div class="overlay__card">
+            <p class="eyebrow" id="over-reason">Crashed</p>
+            <h2 class="overlay__heading">Game Over</h2>
+            <p class="overlay__score"><span id="over-score">0</span><small>m</small></p>
+            <p class="overlay__badge" id="over-badge" hidden>New best!</p>
+            <p class="overlay__text" id="over-detail">Best: 0 m</p>
+            <div class="overlay__actions">
+              <button class="btn btn--primary btn--lg" type="button" id="btn-again">Play Again</button>
+              <a class="btn" href="../leaderboard/">Leaderboard</a>
+            </div>
+            <p class="overlay__hint"><span class="kbd">Space</span> or <span class="kbd">Enter</span> to play again</p>
+          </div>
+        </div>
+
+        <div class="overlay" id="screen-error" hidden>
+          <div class="overlay__card">
+            <h2 class="overlay__heading">WebGL unavailable</h2>
+            <p class="overlay__text" id="error-detail">Your browser or device could not start WebGL, which NeonRoll needs to draw the 3D track. Try enabling hardware acceleration or another browser.</p>
+            <a class="btn" href="../how-to-play/">How to Play</a>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown" hidden aria-live="assertive"></div>
+      </div>
+    </section>
+    <!-- GAME:END -->
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year>2026</span> NeonRoll · An original browser game. No tracking, no ads.</span>
+      <nav aria-label="Footer"><a href="../">Home</a> <a href="../play/">Play</a> <a href="../how-to-play/">How to Play</a> <a href="../leaderboard/">Leaderboard</a> <a href="../settings/">Settings</a> <a href="../about/">About</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="../js/site.js"></script>
+  <script type="module" src="../js/game/main.js"></script>
+</body>
+</html>

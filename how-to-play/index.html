@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Play · NeonRoll</title>
+  <meta name="description" content="Controls, hazards, scoring and tips for NeonRoll.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="backdrop" aria-hidden="true"><div class="backdrop__stars"></div><div class="backdrop__grid"></div></div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../" aria-label="NeonRoll home"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dff9a"/><stop offset="1" stop-color="#36b6ff"/></linearGradient><radialGradient id="hdr-b" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#3dff9a"/><stop offset="1" stop-color="#05382c"/></radialGradient></defs><path d="M6 50 L30 40 L58 50" fill="none" stroke="url(#hdr-g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 56 L32 49 L50 56" fill="none" stroke="#36b6ff" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="24" r="15" fill="url(#hdr-b)" stroke="url(#hdr-g)" stroke-width="2.5"/><path d="M21 31 Q32 14 43 17" fill="none" stroke="#032018" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/></svg><span>Neon<span class="brand__neon">Roll</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bars"></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../">Home</a></li><li><a class="nav__link" href="../how-to-play/" aria-current="page">How to Play</a></li><li><a class="nav__link" href="../leaderboard/">Leaderboard</a></li><li><a class="nav__link" href="../settings/">Settings</a></li><li><a class="nav__link" href="../about/">About</a></li>
+          <li class="nav__cta"><a class="btn btn--primary btn--sm" href="../play/">Play Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container container--narrow">
+      <header class="page-head">
+        <p class="eyebrow">Guide</p>
+        <h1>How to Play</h1>
+        <p>One rule: stay on the track. Everything else is about timing and nerve.</p>
+      </header>
+
+      <section class="section prose" aria-labelledby="controls-title">
+        <h2 id="controls-title">Controls</h2>
+        <div class="panel">
+          <table class="controls-table">
+            <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><td><span class="kbd">A</span> / <span class="kbd">&larr;</span></td><td>Steer left</td></tr>
+              <tr><td><span class="kbd">D</span> / <span class="kbd">&rarr;</span></td><td>Steer right</td></tr>
+              <tr><td><span class="kbd">Space</span> / <span class="kbd">Enter</span></td><td>Start a run, or play again after a crash</td></tr>
+              <tr><td><span class="kbd">Esc</span> / <span class="kbd">P</span></td><td>Pause and resume</td></tr>
+              <tr><td>Touch: hold left or right half</td><td>Steer on phones and tablets</td></tr>
+              <tr><td>Touch: swipe or drag sideways</td><td>Quick steering nudge</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The game pauses on its own if you switch tabs or windows. Steering sensitivity can be changed in <a href="../settings/">Settings</a>.</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="track-title">
+        <h2 id="track-title">Reading the track</h2>
+        <div class="hazard-list">
+          <div class="hazard panel"><span class="hazard__swatch" style="background:#3dff9a;box-shadow:0 0 10px #3dff9a"></span><div><h3>Ramps</h3><p>Raised tiles that launch you into the air. Roll over them straight to clear the gap that usually follows.</p></div></div>
+          <div class="hazard panel"><span class="hazard__swatch" style="background:#05070d;border:1px solid #36b6ff"></span><div><h3>Gaps</h3><p>Missing tiles. Every gap is sized so it can be cleared at your current speed, as long as you stay on the track.</p></div></div>
+          <div class="hazard panel"><span class="hazard__swatch" style="background:#ff4fd8;box-shadow:0 0 10px #ff4fd8"></span><div><h3>Blocks</h3><p>Glowing blocks across the lanes. Touching one ends the run, but each row always leaves a lane open.</p></div></div>
+          <div class="hazard panel"><span class="hazard__swatch" style="background:#36b6ff;box-shadow:0 0 10px #36b6ff"></span><div><h3>Sliding platforms</h3><p>Platforms that slide from side to side over the void. Time your line so you land on them.</p></div></div>
+          <div class="hazard panel"><span class="hazard__swatch" style="background:linear-gradient(90deg,#3dff9a,#36b6ff)"></span><div><h3>Curves</h3><p>The slope bends left and right. Turns get tighter as you go faster, but never tighter than you can steer.</p></div></div>
+          <div class="hazard panel"><span class="hazard__swatch" style="background:#ffd76a;box-shadow:0 0 10px #ffd76a"></span><div><h3>Narrow sections</h3><p>The track pinches down. Stay calm and keep small steering corrections.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section prose" aria-labelledby="score-title">
+        <h2 id="score-title">Scoring</h2>
+        <ul>
+          <li>Your score is the distance you travel, in metres.</li>
+          <li>Speed rises steadily during a run, so later metres are harder to earn.</li>
+          <li>The run ends if you fall off the edge, drop into a gap or hit a block.</li>
+          <li>Your 10 best runs go on the <a href="../leaderboard/">Leaderboard</a>, stored only in this browser.</li>
+        </ul>
+      </section>
+
+      <section class="section prose" aria-labelledby="tips-title">
+        <h2 id="tips-title">Tips</h2>
+        <div class="card-grid">
+          <div class="card panel"><h3>Look ahead</h3><p>Watch the track two segments ahead, not the ball. You will see the open lane before you need it.</p></div>
+          <div class="card panel"><h3>Small taps</h3><p>The orb keeps its momentum. Short taps beat holding a key down.</p></div>
+          <div class="card panel"><h3>Hit ramps square</h3><p>Steering hard on a ramp sends you sideways in the air. Line up first, then jump.</p></div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <a class="btn btn--primary btn--lg" href="../play/">Play Now</a>
+        <a class="btn" href="../settings/">Adjust settings</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>&copy; <span data-year>2026</span> NeonRoll · An original browser game. No tracking, no ads.</span>
+      <nav aria-label="Footer"><a href="../">Home</a> <a href="../play/">Play</a> <a href="../how-to-play/">How to Play</a> <a href="../leaderboard/">Leaderboard</a> <a href="../settings/">Settings</a> <a href="../about/">About</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="../js/site.js"></script>
+</body>
+</html>
